@@ -18,7 +18,7 @@
 * Output
   * Target field
   * Assigned value (decoded keyword)
-* Executes the change on the subject issue, chaning the value of the target field to the desired value if `test-field == test-value`.
+* Executes the change on the subject issue, changing the value of the target field to the desired value if `test-field == test-value`.
 
 **Behavior:**
 
@@ -48,7 +48,39 @@ target-value: @current
 ## Advanced processing
 
 * Expressions in target value
-* Arithmetical operators in expressions
+* Arithmetic operators in expressions
 * Maybe assignment operators
-  * This would allow multiple assignments per one execution greatly inceasing effiency
-  * 
+  * This would allow multiple assignments per one execution greatly increasing efficiency
+  * The `target-field` and `target-value` would then be replaced with something like `command`
+  * `command` then would need to support multiple expressions
+
+Example:
+
+```
+condition: `Sprint`== @previous && !(`Status` in ('Backlog`,'Done'))
+command: [
+  `Sprint` := @current,
+  `Duration` := `Duration` + 1
+]
+```
+
+## JIT running
+
+* Possibility to trigger the workflow on project field change too
+* Possible problem - avoid recursion
+
+## Enhanced scope
+* be able to work and affect both project and native GH item fields (Labels, Assignee, …)
+
+## Enhanced reach
+
+The goal is to be able to interact with related issues
+
+* Parent
+* Children
+* Linked PRs or issues
+* Dependent/dependee issues
+
+## Even more efficient
+
+Input can have multiple conditions and each condition multiple assignments
