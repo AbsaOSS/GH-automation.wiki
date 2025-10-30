@@ -1,20 +1,24 @@
 # Requirements, Specification, Evolution Roadmap
 
+(All the examples are meant as input parameters for the _GH-automation_ action within a GitHub workflow - job - step.)
+
 ## Useless prototype / POC
 * Runs on schedule
 * Runs on dispatch
+* The subject of the action is a GitHub issue (or a set of them)
 * Input
   * Project test field
   * Project test field value
   * Project target field
   * Project target field value
 * Recognizes keywords
-* @unassigned
-* Iteration: @current,@previous,@next 
-* Date: @today, @yesterday, @tomorrow,…
+  * @unassigned
+  * Iteration: @current,@previous,@next 
+  * Date: @today, @yesterday, @tomorrow,…
 * Output
-* Condition value
+  * Target field
   * Assigned value (decoded keyword)
+* Executes the change on the subject issue, chaning the value of the target field to the desired value if `test-field == test-value`.
 
 **Behavior:**
 
@@ -36,6 +40,15 @@ target-value: @current
 **Example (actual really usable move of issue to next spring):
 
 ```
-condition: `Sprint`==@previous AND `Status` not in ('Backlog`,'Done')
-
+condition: `Sprint`== @previous && !(`Status` in ('Backlog`,'Done'))
+target-field: Sprint
+target-value: @current
 ```
+
+## Advanced processing
+
+* Expressions in target value
+* Arithmetical operators in expressions
+* Maybe assignment operators
+  * This would allow multiple assignments per one execution greatly inceasing effiency
+  * 
